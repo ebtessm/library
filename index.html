@@ -90,7 +90,7 @@ mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 <header class="top">
   <div class="wrap">
     <h1>المكتبة الرقمية</h1>
-    <p class="sub">قوانين ولوائح منشورة — بحث عربي، ملخص استخراجي، وسؤال يرجّع لك النص ورقمه.</p>
+    <p class="sub">قوانين ولوائح منشورة — بحث عربي، ملخص المواد القانونية، وسؤال يرجّع لك النص ورقمه.</p>
   </div>
 </header>
 
@@ -242,17 +242,22 @@ function ed1(a,b){
   }
   return edits + (a.length-i) + (b.length-j) <= 1;
 }
+function commonPrefix(a,b){ let i=0; while(i<a.length&&i<b.length&&a[i]===b[i]) i++; return i; }
 function expandTerm(t){
   if(DF.has(t)) return {terms:[t],fuzzy:false};
   const out=[];
-  const pre=t.slice(0,Math.max(4,Math.min(5,t.length)));
-  for(const v of VOCAB){
-    if(v.length>=3 && (v.startsWith(pre)||t.startsWith(v.slice(0,Math.max(4,Math.min(5,v.length)))))) out.push(v);
-    if(out.length>=40) break;
+  if(t.length>=4){
+    for(const v of VOCAB){
+      if(v===t || v.length<4 || STOP.has(v)) continue;
+      const cp=commonPrefix(v,t);
+      const sameFirstFour = cp>=4 && ed1(v,t);
+      const looksTruncated = v.length>t.length && cp>=3 && ed1(v,t);
+      const extendsWord = v.startsWith(t) && (v.length-t.length)<=2;
+      if(sameFirstFour || looksTruncated || extendsWord) out.push(v);
+      if(out.length>=8) break;
+    }
   }
-  if(out.length) return {terms:out,fuzzy:true};
-  for(const v of VOCAB){ if(v.length>2 && ed1(v,t)) out.push(v); if(out.length>=10) break; }
-  return {terms:out,fuzzy:true};
+  return {terms:out, fuzzy:true};
 }
 
 /* ---------- search ---------- */
@@ -273,19 +278,34 @@ function scorePage(pi, qterms, phrase){
 }
 function buildQuery(q){
   const toks = tokens(q);
-  const seen=new Set(), qterms=[], missing=[];
+  const seen=new Set(), qterms=[], missing=[], expanded=[];
   let fuzzy=false;
   toks.forEach(([raw,st])=>{
     const base = DF.has(raw)?raw:(DF.has(st)?st:null);
-    const exp = base?{terms:[base],fuzzy:false}:expandTerm(st||raw);
-    if(exp.fuzzy) fuzzy=true;
-    if(!base && !exp.terms.length) missing.push(raw);
+    if(base){
+      if(!seen.has(base)){ seen.add(base); qterms.push({t:base, weight:idf(base), exact:true}); }
+      return;
+    }
+    const exp = expandTerm(st||raw);
+    if(exp.terms.length){ fuzzy=true; expanded.push({from:raw, terms:exp.terms}); }
+    else missing.push(raw);
     exp.terms.forEach(t=>{
       if(seen.has(t))return; seen.add(t);
-      qterms.push({t, weight:idf(t)});
+      qterms.push({t, weight:idf(t), exact:false});
     });
   });
-  return {qterms, fuzzy, missing, phrase:norm(q)};
+  return {qterms, fuzzy, missing, expanded, phrase:norm(q)};
+}
+function expNote(expanded){
+  const words=[];
+  (expanded||[]).forEach(e=>e.terms.forEach(t=>{
+    let w=t;
+    if(w.startsWith("و") && w.length>4) w=w.slice(1);
+    if(w.startsWith("ال") && w.length>4) w=w.slice(2);
+    if(w.length>2 && !words.includes(w)) words.push(w);
+  }));
+  if(!words.length) return "";
+  return "اتوسّع البحث في: " + words.slice(0,4).join("، ") + (words.length>4?" وغيرها":"");
 }
 function loosePattern(word){
   // build a regex that tolerates hamza/alef/ya/ta-marbuta variants and diacritics
@@ -350,15 +370,26 @@ function doSearch(){
   const q = document.getElementById("q").value.trim();
   const out = document.getElementById("searchOut");
   if(!q){ out.innerHTML = '<div class="card warn">اكتب كلمة الأول.</div>'; return; }
-  const {qterms, fuzzy, phrase} = buildQuery(q);
-  if(!qterms.length){ out.innerHTML='<div class="card warn">مفيش كلمات مفهومة في البحث. جرّب كلمة واحدة.</div>'; return; }
+  const {qterms, fuzzy, phrase, expanded, missing} = buildQuery(q);
+  if(!qterms.length){
+    out.innerHTML = `<div class="card warn"><b>مفيش نتيجة للكلمة دي — جرّبي كلمة تانية.</b>${missing.length?`<div class="hint" style="margin-top:6px">الكلمات اللي مش في الفهرس: ${missing.join("، ")}</div>`:""}</div>`;
+    return;
+  }
+  const exactTerms = qterms.filter(t=>t.exact).map(t=>t.t);
   const scored = [];
   for(let i=0;i<NPAGES;i++){
     if(activeCat!=="all" && DOCS[PAGES[i].d].cat!==activeCat) continue;
     const s = scorePage(i,qterms,phrase);
-    if(s>0) scored.push([s,i]);
+    if(s>0){
+      const m=PAGE_TERMS[i];
+      scored.push([s,i, exactTerms.some(t=>(m.get(t)||0)>0)?1:0]);
+    }
   }
-  scored.sort((a,b)=>b[0]-a[0]);
+  scored.sort((a,b)=>(b[2]-a[2])||(b[0]-a[0]));
+  if(fuzzy && !exactTerms.length && scored.length > NPAGES*0.15){
+    out.innerHTML = `<div class="card warn"><b>مفيش نتيجة للكلمة دي — جرّبي كلمة تانية.</b><div class="hint" style="margin-top:6px">${expNote(expanded)}</div></div>`;
+    return;
+  }
   if(!scored.length){
     out.innerHTML = `<div class="card warn">مفيش نتيجة لـ «${q}». جرّب كلمة تانية أو شوف الفهرس في تبويب المستندات.</div>`;
     return;
@@ -366,14 +397,14 @@ function doSearch(){
   const top = scored.slice(0,25);
   let html = `<div class="card"><div class="row" style="justify-content:space-between">
       <div><b>${arNum(scored.length)}</b> صفحة فيها نتيجة — بنعرض أقرب ${arNum(top.length)}</div>
-      <div class="hint">${fuzzy?'فيه كلمات اتوسّع فيها البحث (صيغ قريبة)':'مطابقة مباشرة'}</div>
+      <div class="hint">${fuzzy?expNote(expanded):'مطابقة مباشرة'}</div>
     </div><div style="margin-top:8px">`;
   const reHit = looseRegex(qterms.map(t=>t.t));
-  top.forEach(([s,pi])=>{
+  top.forEach(([s,pi,ex])=>{
     const p = PAGES[pi];
     const hit = pageHit(pi, reHit);
     html += `<div class="res-item">
-      <h3>${DOCS[p.d].title}<span class="ref">${refLine(p, hit.art)}</span>${DOCS[p.d].status.indexOf("ملغى")>=0?'<span class="tag old">قانون ملغى</span>':''}</h3>
+      <h3>${DOCS[p.d].title}<span class="ref">${refLine(p, hit.art)}</span>${ex?'':'<span class="tag">موسّع</span>'}${DOCS[p.d].status.indexOf("ملغى")>=0?'<span class="tag old">قانون ملغى</span>':''}</h3>
       <div class="snip">${highlight(snippet(p.text,qterms),qterms)}</div>
       <div style="margin-top:8px"><button class="ghost" onclick="openPage(${p.d},${p.n})">افتح الصفحة</button></div>
     </div>`;
