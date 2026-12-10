@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المكتبة الرقمية — قوانين ولوائح</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#1f2933; --muted:#5b6770; --line:#e3ded4;
+  --brand:#0f5c5c; --brand-2:#127a72; --accent:#b8863b; --warn:#8a4b12; --warnbg:#fdf3e3;
+  --hl:#ffe9a8; --shadow:0 1px 2px rgba(16,32,32,.06),0 8px 24px rgba(16,32,32,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI","Tahoma","Noto Naskh Arabic","Arial",sans-serif;
+  line-height:1.85; font-size:16px;
+}
+a{color:var(--brand)}
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 64px}
+header.top{
+  background:linear-gradient(135deg,#0f5c5c,#127a72 60%,#166d63);
+  color:#fff;padding:22px 16px 18px;
+}
+header.top .wrap{padding:0 16px}
+h1{font-size:26px;margin:0 0 6px;font-weight:700;letter-spacing:0}
+.sub{font-size:15px;opacity:.92;margin:0}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  border-radius:999px;padding:2px 10px;font-size:12.5px;margin-top:10px}
+nav.tabs{display:flex;gap:8px;margin:16px 0 18px;flex-wrap:wrap}
+nav.tabs button{
+  font:inherit;font-size:15px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);cursor:pointer;
+}
+nav.tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.card + .card{margin-top:14px}
+label.field{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+input[type=search],input[type=text]{
+  width:100%;font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);
+}
+input:focus{outline:2px solid var(--brand-2);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.primary{
+  font:inherit;font-size:15px;padding:11px 20px;border-radius:10px;border:0;background:var(--brand);color:#fff;cursor:pointer;
+}
+button.primary:hover{background:var(--brand-2)}
+button.ghost{
+  font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;
+}
+button.ghost[aria-pressed="true"]{background:#e8f2f0;border-color:var(--brand-2);color:var(--brand)}
+.hint{font-size:13.5px;color:var(--muted)}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.res{margin-top:14px}
+.res-item{border-top:1px solid var(--line);padding:14px 0}
+.res-item:first-child{border-top:0;padding-top:4px}
+.res-item h3{margin:0 0 4px;font-size:17px}
+.ref{display:inline-block;background:#eef4f3;color:var(--brand);border-radius:6px;padding:1px 8px;font-size:13px;margin-inline-start:6px}
+.snip{color:#2b3540;font-size:15px}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
+.warn{background:var(--warnbg);border:1px solid #f0d8b3;color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px}
+.note{background:#eef4f3;border:1px solid #cfe3e0;border-radius:10px;padding:10px 12px;font-size:14px;color:#14413f}
+.doc-list{display:grid;gap:12px}
+.doc{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.doc h3{margin:0;font-size:17px}
+.doc .meta{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--muted)}
+.tag.ok{color:#1d6b3a;border-color:#bfe0c9;background:#eff9f1}
+.tag.old{color:#8a4b12;border-color:#f0d8b3;background:#fdf3e3}
+.reader .pagebar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.reader .txt p{margin:0 0 12px}
+.reader .txt .art{color:var(--brand);font-weight:700;font-size:17px;margin:16px 0 8px;padding-top:10px;border-top:1px dashed var(--line)}
+.reader .txt .head{font-weight:700;color:#0f3b3a;margin:14px 0 6px}
+.reader .txt .row{color:#374151;font-size:14.5px}
+.summary p{margin:0 0 10px}
+.summary .pt{font-size:14.5px;color:#2b3540}
+.foot{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;color:#33404a}
+.kv b{font-weight:600;color:var(--ink)}
+.spin{display:inline-block;color:var(--muted);font-size:14px}
+@media (max-width:560px){
+  h1{font-size:22px}
+  .wrap{padding:14px 12px 48px}
+  body{font-size:15.5px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>المكتبة الرقمية</h1>
+    <p class="sub">قوانين ولوائح منشورة — بحث عربي، ملخص استخراجي، وسؤال يرجّع لك النص ورقمه.</p>
+    <span class="badge">نسخة عامة: أي حد معاه اللينك يفتحها — بدون تسجيل</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" role="tablist">
+    <button id="tab-search" role="tab" aria-selected="true" onclick="showTab('search')">بحث</button>
+    <button id="tab-ask" role="tab" aria-selected="false" onclick="showTab('ask')">اسأل</button>
+    <button id="tab-docs" role="tab" aria-selected="false" onclick="showTab('docs')">المستندات</button>
+  </nav>
+
+  <!-- search -->
+  <section id="pane-search">
+    <div class="card">
+      <label class="field" for="q">اكتب كلمة أو جملة (مش لازم تشكيل ولا همزات)</label>
+      <div class="row">
+        <input id="q" type="search" placeholder="مثال: اجازة اعتيادية / علاوة دورية / مكافأة نهاية الخدمة" onkeydown="if(event.key==='Enter')doSearch()">
+        <button class="primary" onclick="doSearch()">ابحث</button>
+      </div>
+      <div class="cats" id="cats"></div>
+      <p class="hint" style="margin:10px 0 0">البحث بيتجاهل الهمزات والتشكيل، ويجمع صيغ الكلمة (إجازة/اجازة، علاوة/علاوات) ويرجّع الصفحة ورقم المادة.</p>
+    </div>
+    <div id="searchOut" class="res"></div>
+  </section>
+
+  <!-- ask -->
+  <section id="pane-ask" hidden>
+    <div class="card">
+      <label class="field" for="aq">اسأل عن حكم أو مادة — الإجابة بتتكوّن من نصوص المكتبة نفسها</label>
+      <div class="row">
+        <input id="aq" type="search" placeholder="مثال: كم مدة الإجازة الاعتيادية؟ / إيه شروط الترقية؟" onkeydown="if(event.key==='Enter')doAsk()">
+        <button class="primary" onclick="doAsk()">اسأل</button>
+      </div>
+      <p class="hint" style="margin:10px 0 0">مفيش موديل ذكاء اصطناعي هنا. النظام بيدوّر على أقرب النصوص ويعرضها زي ما هي مع رقم المستند والمادة والصفحة. لو ملقاش نص قريب هيقول كده، ومش هيألّف إجابة.</p>
+    </div>
+    <div id="askOut" class="res"></div>
+  </section>
+
+  <!-- docs -->
+  <section id="pane-docs" hidden>
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <h2 style="margin:0;font-size:18px">المستندات في المكتبة</h2>
+          <p class="hint" style="margin:4px 0 0" id="docsStats"></p>
+        </div>
+      </div>
+      <div class="doc-list" id="docList" style="margin-top:14px"></div>
+    </div>
+    <div id="readerOut"></div>
+  </section>
+
+  <p class="foot">
+    المستندات من نصوص منشورة (الجريدة الرسمية) عبر مكتبة القوانين — راجع دايماً الأصل قبل أي إجراء.
+    <br>مفيش تسجيل دخول ومفيش صلاحيات على النسخة العامة دي؛ نسخة الصلاحيات تبقى على السيرفر.
+  </p>
+</div>
+
+<script src="data-1.js"></script>
+<script src="data-2.js"></script>
+<script src="data-3.js"></script>
+<script src="data-4.js"></script>
+<script src="data-5.js"></script>
+<script src="data-6.js"></script>
+<script>
+const RAW_DOCS = (window.LIB_DATA && window.LIB_DATA.length) ? window.LIB_DATA : [];
+const DOCS = (function(){
+  const byId = new Map();
+  RAW_DOCS.forEach(d=>{
+    const cur = byId.get(d.id);
+    if(!cur) byId.set(d.id, Object.assign({}, d, {pages: d.pages.slice()}));
+    else cur.pages.push.apply(cur.pages, d.pages);
+  });
+  const out = Array.from(byId.values());
+  out.forEach(d=>d.pages.sort((a,b)=>a.n-b.n));
+  return out;
+})();
+
+/* ---------- Arabic normalisation ---------- */
+const TASHKEEL = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+function unifyDigits(s){
+  return s.replace(/[\u0660-\u0669]/g,c=>String(c.charCodeAt(0)-0x0660))
+          .replace(/[\u06F0-\u06F9]/g,c=>String(c.charCodeAt(0)-0x06F0));
+}
+function norm(s){
+  s = unifyDigits(s);
+  s = s.replace(TASHKEEL,"");
+  s = s.replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+       .replace(/ة/g,"ه").replace(/ء/g,"");
+  s = s.replace(/[^\u0621-\u064A0-9]+/g," ");
+  return s.replace(/\s+/g," ").trim();
+}
+const PREFIX = ["وال","بال","كال","فال","لل","ال","و","ف","ب","ك","ل"];
+const SUFFIX = ["هما","هم","هن","كم","كن","نا","ها","ات","ون","ين","ان","يه","ية","ه","ي","ت","ا"];
+function stem(t){
+  if(t.length<=3) return t;
+  let w=t;
+  for(const p of PREFIX){ if(w.length-p.length>=3 && w.startsWith(p)){ w=w.slice(p.length); break; } }
+  for(const s of SUFFIX){ if(w.length-s.length>=3 && w.endsWith(s)){ w=w.slice(0,w.length-s.length); break; } }
+  return w;
+}
+const STOP = new Set(["كم","ما","ماذا","هل","ايه","في","من","عن","علي","الي","هو","هي","اللي","التي","الذي","اذا","لو","ولا","او","ثم","قد","كل","بعض","اي","ان","انه","يكون","تكون","ده","دي","امتي","فين","ليه","بكام","هنا"]);
+function tokens(s){
+  const n = norm(s);
+  if(!n) return [];
+  return n.split(" ").filter(t=>t.length>1 && !STOP.has(t)).map(t=>[t,stem(t)]);
+}
+const arNum = n => String(n).replace(/[0-9]/g, d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+
+/* ---------- build index ---------- */
+const PAGES=[]; // {d, n, text, ntext, items, art, itemArts}
+DOCS.forEach((doc,di)=>{
+  doc._i = di;
+  let carry = null;
+  doc.pages.forEach(pg=>{
+    const text = pg.items.map(it=>it.x).join("\n");
+    const itemArts = [];
+    pg.items.forEach(it=>{
+      if(it.t==="art") carry = it.x;
+      itemArts.push(carry);
+    });
+    PAGES.push({d:di,n:pg.n,text,ntext:norm(text),items:pg.items,itemArts,
+                art:itemArts.length?itemArts[itemArts.length-1]:carry,
+                short:text.length<200, nonAr:(text.replace(/[\u0621-\u064A\s]/g,"").length/text.length)});
+  });
+});
+const DF=new Map();           // term -> count of pages
+const PAGE_TERMS=[];          // per page: Map(term->count)
+PAGES.forEach((p,pi)=>{
+  const m=new Map();
+  tokens(p.text).forEach(([raw,st])=>{
+    m.set(raw,(m.get(raw)||0)+1);
+    if(st!==raw) m.set(st,(m.get(st)||0)+1);
+  });
+  PAGE_TERMS[pi]=m;
+  for(const k of m.keys()) DF.set(k,(DF.get(k)||0)+1);
+});
+const VOCAB=[...DF.keys()];
+const NPAGES=PAGES.length;
+function idf(t){ return Math.log(1 + NPAGES/(1+(DF.get(t)||0))); }
+function ed1(a,b){
+  if(Math.abs(a.length-b.length)>1) return false;
+  let i=0,j=0,edits=0;
+  while(i<a.length&&j<b.length){
+    if(a[i]===b[j]){i++;j++;continue;}
+    if(++edits>1) return false;
+    if(a.length>b.length) i++;
+    else if(a.length<b.length) j++;
+    else {i++;j++;}
+  }
+  return edits + (a.length-i) + (b.length-j) <= 1;
+}
+function expandTerm(t){
+  if(DF.has(t)) return {terms:[t],fuzzy:false};
+  const out=[];
+  const pre=t.slice(0,Math.max(4,Math.min(5,t.length)));
+  for(const v of VOCAB){
+    if(v.length>=3 && (v.startsWith(pre)||t.startsWith(v.slice(0,Math.max(4,Math.min(5,v.length)))))) out.push(v);
+    if(out.length>=40) break;
+  }
+  if(out.length) return {terms:out,fuzzy:true};
+  for(const v of VOCAB){ if(v.length>2 && ed1(v,t)) out.push(v); if(out.length>=10) break; }
+  return {terms:out,fuzzy:true};
+}
+
+/* ---------- search ---------- */
+function scorePage(pi, qterms, phrase){
+  const m = PAGE_TERMS[pi];
+  let s=0, hits=0;
+  for(const {t,weight} of qterms){
+    const c = m.get(t)||0;
+    if(c){ s += weight*(1+Math.log(c)); hits++; }
+  }
+  if(!hits) return 0;
+  const cover = hits/qterms.length;
+  s *= (0.35+0.65*cover);
+  if(phrase && phrase.length>4 && PAGES[pi].ntext.includes(phrase)) s*=1.9;
+  if(PAGES[pi].short) s*=0.5;
+  if(DOCS[PAGES[pi].d].status.indexOf("ملغى")>=0) s*=0.55;
+  return s;
+}
+function buildQuery(q){
+  const toks = tokens(q);
+  const seen=new Set(), qterms=[], missing=[];
+  let fuzzy=false;
+  toks.forEach(([raw,st])=>{
+    const base = DF.has(raw)?raw:(DF.has(st)?st:null);
+    const exp = base?{terms:[base],fuzzy:false}:expandTerm(st||raw);
+    if(exp.fuzzy) fuzzy=true;
+    if(!base && !exp.terms.length) missing.push(raw);
+    exp.terms.forEach(t=>{
+      if(seen.has(t))return; seen.add(t);
+      qterms.push({t, weight:idf(t)});
+    });
+  });
+  return {qterms, fuzzy, missing, phrase:norm(q)};
+}
+function loosePattern(word){
+  // build a regex that tolerates hamza/alef/ya/ta-marbuta variants and diacritics
+  const cls = {"ا":"[اأإآٱ]","ي":"[يى]","ه":"[هة]","و":"[وؤ]","ي":"[يىئ]"};
+  let out = "";
+  for(const ch of word){
+    if(cls[ch]) out += cls[ch];
+    else out += ch.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    out += "[\u064B-\u0652\u0640]*";
+  }
+  return out;
+}
+function looseRegex(words){
+  const parts = [...new Set(words)].filter(w=>w.length>2).sort((a,b)=>b.length-a.length).map(loosePattern);
+  if(!parts.length) return null;
+  try { return new RegExp("("+parts.join("|")+")","g"); } catch(e){ return null; }
+}
+function snippet(text, qterms){
+  const re = looseRegex(qterms.map(t=>t.t));
+  let start = 0;
+  if(re){ re.lastIndex=0; const m = re.exec(text); if(m) start = Math.max(0, m.index-80); }
+  const raw = text.slice(start, start+280).replace(/\s+/g," ");
+  return (start>0?"… ":"") + raw.trim() + (start+280<text.length?" …":"");
+}
+function highlight(text, qterms){
+  const esc = s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const re = looseRegex(qterms.map(t=>t.t));
+  if(!re) return esc(text);
+  return esc(text).replace(re, m=>"<mark>"+m+"</mark>");
+}
+function refLine(page, artOverride){
+  const doc = DOCS[page.d];
+  const a = (artOverride===undefined) ? page.art : artOverride;
+  const art = a ? a.replace("مادة","المادة") : "";
+  return `${doc.ref} — ${art?art+" — ":""}صفحة ${arNum(page.n)}`;
+}
+function pageHit(pi, re){
+  const p = PAGES[pi];
+  if(re){
+    for(let i=0;i<p.items.length;i++){
+      re.lastIndex = 0;
+      if(re.test(p.items[i].x)) return {art: p.itemArts[i], n: p.n};
+    }
+  }
+  return {art: p.art, n: p.n};
+}
+const SEC_CACHE = new Map();
+function sectionsOf(pi){
+  if(SEC_CACHE.has(pi)) return SEC_CACHE.get(pi);
+  const p = PAGES[pi], out = [];
+  let cur = null;
+  p.items.forEach((it,i)=>{
+    const a = p.itemArts[i];
+    if(!cur || cur.art !== a){ cur = {art:a, d:p.d, n:p.n, parts:[]}; out.push(cur); }
+    cur.parts.push(it.x);
+  });
+  const res = out.map(x=>({art:x.art, d:x.d, n:x.n, text:x.parts.join("\n")}));
+  SEC_CACHE.set(pi,res);
+  return res;
+}
+function doSearch(){
+  const q = document.getElementById("q").value.trim();
+  const out = document.getElementById("searchOut");
+  if(!q){ out.innerHTML = '<div class="card warn">اكتب كلمة الأول.</div>'; return; }
+  const {qterms, fuzzy, phrase} = buildQuery(q);
+  if(!qterms.length){ out.innerHTML='<div class="card warn">مفيش كلمات مفهومة في البحث. جرّب كلمة واحدة.</div>'; return; }
+  const scored = [];
+  for(let i=0;i<NPAGES;i++){
+    if(activeCat!=="all" && DOCS[PAGES[i].d].cat!==activeCat) continue;
+    const s = scorePage(i,qterms,phrase);
+    if(s>0) scored.push([s,i]);
+  }
+  scored.sort((a,b)=>b[0]-a[0]);
+  if(!scored.length){
+    out.innerHTML = `<div class="card warn">مفيش نتيجة لـ «${q}». جرّب كلمة تانية أو شوف الفهرس في تبويب المستندات.</div>`;
+    return;
+  }
+  const top = scored.slice(0,25);
+  let html = `<div class="card"><div class="row" style="justify-content:space-between">
+      <div><b>${arNum(scored.length)}</b> صفحة فيها نتيجة — بنعرض أقرب ${arNum(top.length)}</div>
+      <div class="hint">${fuzzy?'فيه كلمات اتوسّع فيها البحث (صيغ قريبة)':'مطابقة مباشرة'}</div>
+    </div><div style="margin-top:8px">`;
+  const reHit = looseRegex(qterms.map(t=>t.t));
+  top.forEach(([s,pi])=>{
+    const p = PAGES[pi];
+    const hit = pageHit(pi, reHit);
+    html += `<div class="res-item">
+      <h3>${DOCS[p.d].title}<span class="ref">${refLine(p, hit.art)}</span>${DOCS[p.d].status.indexOf("ملغى")>=0?'<span class="tag old">قانون ملغى</span>':''}</h3>
+      <div class="snip">${highlight(snippet(p.text,qterms),qterms)}</div>
+      <div style="margin-top:8px"><button class="ghost" onclick="openPage(${p.d},${p.n})">افتح الصفحة</button></div>
+    </div>`;
+  });
+  html += `</div></div>`;
+  out.innerHTML = html;
+}
+
+/* ---------- extractive summary ---------- */
+function sentences(text){
+  return text.split(/(?<=[\.\!\؟\?])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>40);
+}
+function summarizeSections(sections, boostTerms, wantNumber, mult){
+  const all = [];
+  sections.forEach(sec=>{
+    sentences(sec.text).forEach(s=>{
+      if(s.length<=420) all.push({s, sec});
+    });
+  });
+  if(!all.length) return [];
+  const tf=new Map();
+  all.forEach(({s})=>tokens(s).forEach(([,st])=>{ tf.set(st,(tf.get(st)||0)+1); }));
+  const scored = all.map((o,i)=>{
+    const ts = tokens(o.s).map(([,st])=>st);
+    let sc = 0;
+    ts.forEach(st=>{
+      const f = tf.get(st)||1;
+      sc += f * Math.log(1+all.length/(1+f));
+      if(boostTerms && boostTerms.has(st)) sc += 8*idf(st);
+    });
+    sc = sc / Math.pow(ts.length||1, 0.6);
+    if(o.s.length>320) sc *= 0.75;
+    if(wantNumber && /[0-9٠-٩]/.test(o.s)) sc *= 1.6;
+    if(mult) sc *= mult(o.sec);
+    return {i, s:o.s, sec:o.sec, sc};
+  });
+  scored.sort((a,b)=>b.sc-a.sc);
+  return scored.slice(0,6).sort((a,b)=>a.i-b.i);
+}
+function doAsk(){
+  const q = document.getElementById("aq").value.trim();
+  const out = document.getElementById("askOut");
+  if(!q){ out.innerHTML='<div class="card warn">اكتب السؤال الأول.</div>'; return; }
+  const {qterms, fuzzy, missing} = buildQuery(q);
+  const scored=[];
+  for(let i=0;i<NPAGES;i++){
+    if(activeCat!=="all" && DOCS[PAGES[i].d].cat!==activeCat) continue;
+    const s = scorePage(i,qterms,null);
+    if(s>0) scored.push([s,i]);
+  }
+  scored.sort((a,b)=>b[0]-a[0]);
+  if(!scored.length){
+    out.innerHTML = `<div class="card warn">مفيش نص في المكتبة قريب من السؤال ده، فمش هألّف إجابة. جرّب كلمات من القانون نفسه (مثل: إجازة، ترقية، جزاء، علاوة).</div>`;
+    return;
+  }
+  const maxPossible = qterms.reduce((a,t)=>a+t.weight,0) || 1;
+  const rel = scored[0][0]/maxPossible;
+  if(rel < 0.12){
+    out.innerHTML = `<div class="card warn">أقرب نص لقيتُه ضعيف الصلة بالسؤال (${arNum(Math.round(rel*100))}%)، فمش هعرضه كإجابة. جرّبي كلمات من نص القانون نفسه: إجازة، ترقية، جزاء، علاوة، مكافأة، إخطار.</div>`;
+    return;
+  }
+  const best = scored.slice(0,3);
+  const hasOld = best.some(([,pi])=>DOCS[PAGES[pi].d].status.indexOf("ملغى")>=0);
+  const boost = new Set(qterms.map(t=>t.t));
+  const secs = [];
+  const prio = new Map();
+  best.forEach(([,pi],j)=>{
+    const w = j===0?1.4:(j===1?1.12:1);
+    sectionsOf(pi).forEach(sec=>{ secs.push(sec); prio.set(sec,w); });
+  });
+  const wantsNumber = /كم|مدة|عدد|نسبة|سن |سن\b|مبلغ|قيمة|حد أقصى|اقصي|أقصى/.test(q);
+  const sum = summarizeSections(secs, boost, wantsNumber, sec=>prio.get(sec)||1);
+  let html = `<div class="card">
+    <div class="note">الإجابة دي مستخرجة من نصوص المكتبة نفسها (مش من معرفة عامة). كل سطر جنبه مكانه: المستند والمادة والصفحة.</div>
+    ${hasOld?'<div class="warn" style="margin-top:10px">جزء من أقرب النصوص من <b>قانون ملغى</b>. راجعي القانون الساري (قانون العمل ١٤ لسنة ٢٠٢٥) قبل الاعتماد عليه.</div>':''}`;
+  if(sum.length){
+    html += `<h3 style="margin:14px 0 8px;font-size:17px">الخلاصة من النص</h3><div class="summary">`;
+    sum.forEach(x=>{
+      html += `<p class="pt">• ${x.s} <span class="ref">${refLine({d:x.sec.d,n:x.sec.n}, x.sec.art)}</span></p>`;
+    });
+    html += `</div>`;
+  }
+  html += `<h3 style="margin:16px 0 8px;font-size:17px">النصوص الأقرب للسؤال</h3>`;
+  const reHit = looseRegex(qterms.map(t=>t.t));
+  best.forEach(([s,pi])=>{
+    const p=PAGES[pi];
+    const hit = pageHit(pi, reHit);
+    html += `<div class="res-item">
+      <h3>${DOCS[p.d].title}<span class="ref">${refLine(p, hit.art)}</span>${DOCS[p.d].status.indexOf("ملغى")>=0?'<span class="tag old">قانون ملغى</span>':''}</h3>
+      <div class="snip">${highlight(snippet(p.text,qterms),qterms)}</div>
+      <div style="margin-top:8px"><button class="ghost" onclick="openPage(${p.d},${p.n})">افتح الصفحة كاملة</button></div>
+    </div>`;
+  });
+  if(missing.length) html += `<div class="warn" style="margin-top:10px">الكلمات دي مش موجودة في نص أي مستند في المكتبة: ${missing.join("، ")}. يعني المادة اللي بتتكلم عنها يمكن مش مضافة لسه.</div>`;
+  html += `<div class="warn" style="margin-top:10px">ده استخراج من نص المستند، مش فتوى ولا رأي قانوني. لو النصوص اللي فوق مش عن سؤالك بالظبط، يبقى المكتبة مفيهاش المادة المطلوبة — وده مش إجابة.</div></div>`;
+  out.innerHTML = html;
+}
+
+/* ---------- docs & reader ---------- */
+const CATS = [
+  {id:"all", label:"الكل"},
+  {id:"civil", label:"قانون الخدمة المدنية"},
+  {id:"regs", label:"اللوائح"},
+  {id:"labour", label:"قانون العمل"},
+  {id:"insurance", label:"التأمينات والمعاشات"},
+  {id:"const", label:"الدستور"},
+  {id:"books", label:"كتب"},
+  {id:"archive", label:"قوانين ملغاة"}
+];
+let activeCat = "all";
+function renderCats(){
+  const box=document.getElementById("cats");
+  box.innerHTML = CATS.map(c=>{
+    const n = c.id==="all" ? DOCS.length : DOCS.filter(d=>d.cat===c.id).length;
+    return `<button class="ghost" aria-pressed="${activeCat===c.id}" onclick="setCat('${c.id}')">${c.label} (${n})</button>`;
+  }).join("");
+}
+function setCat(id){ activeCat=id; renderCats(); renderDocs(); }
+function renderDocs(){
+  const list = document.getElementById("docList");
+  const shown = DOCS.filter(d=>activeCat==="all"||d.cat===activeCat);
+  document.getElementById("docsStats").textContent =
+    `${arNum(DOCS.length)} مستند · ${arNum(DOCS.reduce((a,d)=>a+d.stats.articles,0))} مادة · ${arNum(DOCS.reduce((a,d)=>a+d.stats.pages,0))} صفحة عرض`;
+  if(!shown.length){
+    list.innerHTML = `<div class="warn">مفيش مستند في التصنيف ده لحد الآن. الدستور والكتب لسه مش مرفوعين — لازم نص عربي سليم يتضاف الأول، ومش هنحط نص مش متأكدين منه.</div>`;
+    return;
+  }
+  list.innerHTML = shown.map(d=>{
+    const st = d.status.includes("ملغى") ? "old" : "ok";
+    return `<div class="card doc" style="box-shadow:none">
+      <div>
+        <h3>${d.title}</h3>
+        <div class="meta">${d.ref} · ${arNum(d.stats.articles)} مادة · ${arNum(d.stats.pages)} صفحة عرض</div>
+        <div class="meta"><span class="tag ${st}">${d.status}</span></div>
+        ${d.note?`<div class="hint" style="margin-top:6px">${d.note}</div>`:""}
+      </div>
+      <div class="row">
+        <button class="ghost" onclick="openPage(${d._i},1)">افتح</button>
+        <button class="ghost" onclick="docSummary(${d._i})">ملخص</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+let cur = {d:0,n:1};
+function openPage(d,n){
+  cur={d,n};
+  showTab("docs");
+  const doc=DOCS[d];
+  const pg=doc.pages.find(p=>p.n===n)||doc.pages[0];
+  const arts = doc.pages.flatMap(p=>p.items.filter(i=>i.t==="art").map(i=>({label:i.x,page:p.n})));
+  const body = pg.items.map(it=>{
+    if(it.t==="art") return `<div class="art">${it.x}</div>`;
+    if(it.t==="h2"||it.t==="h3") return `<div class="head">${it.x}</div>`;
+    if(it.t==="row") return `<div class="row">${it.x}</div>`;
+    return `<p>${it.x}</p>`;
+  }).join("");
+  document.getElementById("readerOut").innerHTML = `<div class="card reader" id="reader">
+    <div class="pagebar">
+      <div><b>${doc.title}</b><div class="meta hint">${doc.ref} · ${doc.status}</div></div>
+      <div class="row">
+        <button class="ghost" onclick="openPage(${d},${Math.max(1,n-1)})">السابق</button>
+        <span class="hint">صفحة ${arNum(n)} من ${arNum(doc.pages.length)}</span>
+        <button class="ghost" onclick="openPage(${d},${Math.min(doc.pages.length,n+1)})">التالي</button>
+        <button class="ghost" onclick="docSummary(${d})">ملخص المستند</button>
+      </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <select id="artJump" onchange="if(this.value)openPage(${d},+this.value)" style="font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);max-width:100%">
+        <option value="">اقفز لمادة…</option>
+        ${arts.map(a=>`<option value="${a.page}">${a.label} — صفحة ${arNum(a.page)}</option>`).join("")}
+      </select>
+      <span class="hint">المرجع: ${doc.ref} · صفحة ${arNum(n)}</span>
+    </div>
+    <div class="txt">${body}</div>
+  </div>`;
+  document.getElementById("reader").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function docSummary(d){
+  const doc=DOCS[d];
+  showTab("docs");
+  const all = doc.pages.map(p=>({n:p.n,text:p.items.map(i=>i.x).join("\n"),short:p.items.map(i=>i.x).join("\n").length<200}));
+  const flagged = all.filter(p=>p.short).map(p=>p.n);
+  const secs = [];
+  doc.pages.forEach(pg=>{
+    const pi = PAGES.findIndex(x=>x.d===d && x.n===pg.n);
+    if(pi>=0) sectionsOf(pi).forEach(sec=>secs.push(sec));
+  });
+  const sum = summarizeSections(secs, null);
+  const chosenChars = sum.reduce((a,x)=>a+x.s.length,0);
+  document.getElementById("readerOut").innerHTML = `<div class="card reader">
+    <h3 style="margin:0 0 6px">ملخص استخراجي: ${doc.title}</h3>
+    <div class="hint" style="margin-bottom:10px">${doc.ref} · ${arNum(doc.stats.articles)} مادة · ${doc.stats.chars.toLocaleString("ar-EG")} حرف</div>
+    <div class="note">الملخص ده جُمع من جمل المستند نفسه (استخراج، مش توليد). مش ملخص قانوني معتمد — راجعه على الأصل.</div>
+    <div class="summary" style="margin-top:12px">
+      ${sum.map(x=>`<p class="pt">• ${x.s} <span class="ref">${x.sec.art?x.sec.art.replace("مادة","المادة")+" — ":""}صفحة ${x.sec.n}</span></p>`).join("")||'<p class="pt">مش قادر أطلع جمل كاملة من النص ده.</p>'}
+    </div>
+    <div class="kv" style="margin-top:14px">
+      <b>تغطية الملخص</b><span>${arNum(Math.round(chosenChars/doc.stats.chars*100))}% من نص المستند (${arNum(sum.length)} جملة مختارة من ${arNum(secs.length)} مقطع)</span>
+      <b>صفحات قصيرة/غير مكتملة</b><span>${flagged.length?flagged.map(arNum).join("، "):"مفيش"}</span>
+      <b>المصدر</b><span>${doc.source.name} — <a href="${doc.source.url}" target="_blank" rel="noopener">النص المنشور</a> (اتسحب ${doc.retrieved})</span>
+    </div>
+    <div class="warn" style="margin-top:12px">الملخص بيغطي جزء من النص بس. لو محتاجة حكم معين، ابحثي بكلمة منه أو افتحي المادة من الفهرس.</div>
+  </div>`;
+  document.getElementById("readerOut").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- tabs ---------- */
+function showTab(id){
+  ["search","ask","docs"].forEach(t=>{
+    document.getElementById("pane-"+t).hidden = (t!==id);
+    document.getElementById("tab-"+t).setAttribute("aria-selected", t===id);
+  });
+  if(id==="docs") renderDocs();
+}
+renderCats(); renderDocs();
+
+/* deep links: #q=...  #ask=...  #doc=<id>&page=N  #summary=<id> */
+function routeHash(){
+  const h = decodeURIComponent(location.hash.replace(/^#/,""));
+  if(!h) return;
+  const [kind, ...rest] = h.split("=");
+  const val = rest.join("=");
+  if(kind==="q"){ showTab("search"); document.getElementById("q").value=val; doSearch(); }
+  else if(kind==="ask"){ showTab("ask"); document.getElementById("aq").value=val; doAsk(); }
+  else if(kind==="doc"){ const [id,pg]=val.split("&page="); const i=DOCS.findIndex(d=>d.id===id); if(i>=0) openPage(i, +(pg||1)); }
+  else if(kind==="summary"){ const i=DOCS.findIndex(d=>d.id===val); if(i>=0) docSummary(i); }
+  else if(kind==="cat"){ setCat(val); showTab("docs"); }
+}
+window.addEventListener("hashchange", routeHash);
+routeHash();
+</script>
+</body>
+</html>
